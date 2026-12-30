@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#214c3d"><meta name="description" content="A visual journal of hopes, goals, and little steps through 2027.">
+  <title>2027 · My Vision, My Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">✳</span> MY VISION <i>·</i> MY JOURNEY</a><div class="top-actions"><span class="year-pill">2027</span><button class="text-button" id="editBtn">Owner sign in ↗</button></div></header>
+  <main id="top">
+    <section class="intro"><div class="eyebrow">A YEAR OF BECOMING</div><h1>Make room for<br><em>what matters.</em></h1><p class="intro-copy">A little collection of dreams, brave attempts, and the moments that move me forward. Here's to showing up for the life I want to build.</p><div class="intro-foot"><span>✦ DREAM WITH INTENTION</span><span>GROW AT YOUR OWN PACE</span><span>CELEBRATE THE SMALL THINGS ✦</span></div></section>
+    <section class="board-heading"><div><div class="eyebrow">THE BIG PICTURE</div><h2>My 2027 vision board</h2></div><div class="board-note" id="summary">Four directions. Countless little steps.</div></section>
+    <section class="goal-grid" id="goalGrid" aria-live="polite"></section>
+    <section class="quote-band"><span class="quote-star">✳</span><p>“Every experience is worth recording.<br><em>Each small step is part of the story.”</em></p><span class="quote-star">✳</span></section>
+    <section class="journey-section"><div class="journey-head"><div><div class="eyebrow">THE JOURNEY, NOT JUST THE DESTINATION</div><h2>Little steps, real progress</h2></div><p>Choose a vision above to explore its milestones and memories.</p></div><div id="detail" class="detail-panel"><div class="detail-empty"><span>✧</span><h3>Your next chapter starts here.</h3><p>Select a goal card to see the story unfold.</p></div></div></section>
+  </main>
+  <footer><span>MADE WITH HOPE · 2027</span><span>One day, one step, one memory at a time.</span></footer>
+
+  <dialog id="authDialog" class="modal"><form method="dialog" class="modal-close"><button aria-label="Close">×</button></form><div class="eyebrow">YOUR PRIVATE WORKSPACE</div><h2>Welcome back.</h2><p>Sign in with the owner email to add goals, update milestones, and upload photos.</p><form id="loginForm"><label for="email">Owner email</label><input id="email" type="email" placeholder="you@example.com" required><button class="primary-btn" type="submit">Send sign-in link</button></form><p class="form-message" id="authMessage"></p></dialog>
+  <dialog id="editorDialog" class="modal editor-modal"><form method="dialog" class="modal-close"><button aria-label="Close">×</button></form><div class="eyebrow">BOARD STUDIO</div><h2>Edit your vision board</h2><p class="muted">Changes sync to the public board when Supabase is connected.</p><form id="goalForm" class="editor-form"><label>Goal title<input id="goalTitle" required placeholder="A goal worth growing toward"></label><label>Category<input id="goalCategory" placeholder="e.g. Skating, Music, Career"></label><label>Short description<textarea id="goalDescription" rows="3" placeholder="What does this look like for you?"></textarea></label><label>Target date<input id="goalDate" type="date"></label><label>Cover photo<input id="goalImage" type="file" accept="image/*"></label><button class="primary-btn" type="submit">Add this vision</button></form><div class="editor-divider"></div><h3>Selected goal</h3><div id="selectedEditor" class="selected-editor"><p class="muted">Choose a goal card to add milestones and photos.</p></div><button class="logout-btn" id="logoutBtn">Sign out</button></dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
